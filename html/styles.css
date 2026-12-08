@@ -1,0 +1,56 @@
+/**
+ * AnimateBox.dev — Elastic Circle Cursor
+ * https://animatebox.dev
+ *
+ * Default: white ring on dark UIs. Override --ab-ecc-color for light canvases.
+ */
+
+.ab-elastic-circle-cursor {
+  --ab-ecc-size: 40px;
+  --ab-ecc-color: #ffffff;
+  --ab-ecc-border-width: 1px;
+  --ab-ecc-dot-size: 5px;
+
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.ab-elastic-circle-cursor__circle,
+.ab-elastic-circle-cursor__dot {
+  position: absolute;
+  will-change: transform;
+  transform: translate3d(-100px, -100px, 0);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ab-elastic-circle-cursor__circle {
+  top: calc(var(--ab-ecc-size) / -2);
+  left: calc(var(--ab-ecc-size) / -2);
+  width: var(--ab-ecc-size);
+  height: var(--ab-ecc-size);
+  border: var(--ab-ecc-border-width) solid var(--ab-ecc-color);
+  border-radius: 100%;
+}
+
+.ab-elastic-circle-cursor__dot {
+  top: calc(var(--ab-ecc-dot-size) / -2);
+  left: calc(var(--ab-ecc-dot-size) / -2);
+  width: var(--ab-ecc-dot-size);
+  height: var(--ab-ecc-dot-size);
+  border-radius: 100%;
+  background: var(--ab-ecc-color);
+}
+
+.ab-elastic-circle-cursor.is-visible .ab-elastic-circle-cursor__circle,
+.ab-elastic-circle-cursor.is-visible .ab-elastic-circle-cursor__dot {
+  opacity: 1;
+}
+
+html[data-ab-ecc-hide-cursor="true"],
+html[data-ab-ecc-hide-cursor="true"] * {
+  cursor: none !important;
+}

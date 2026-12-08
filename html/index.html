@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elastic Circle Cursor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      :root,
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --page-bg: #0b0b0c;
+        --page-fg: #f3f1ec;
+        --page-muted: rgba(243, 241, 236, 0.55);
+        --page-border: #2a2a2a;
+        --page-surface: #161618;
+      }
+
+      [data-theme="light"] {
+        color-scheme: light;
+        --page-bg: #f3f1ec;
+        --page-fg: #0b0b0c;
+        --page-muted: rgba(11, 11, 12, 0.55);
+        --page-border: #d4d4d4;
+        --page-surface: #ffffff;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scrollbar-width: thin;
+        scrollbar-color: #3f3f46 transparent;
+      }
+
+      html[data-theme="light"] {
+        scrollbar-color: #a1a1aa transparent;
+      }
+
+      html::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      html::-webkit-scrollbar-thumb {
+        background-color: #3f3f46;
+        border-radius: 999px;
+        border: 2px solid transparent;
+        background-clip: content-box;
+      }
+
+      html::-webkit-scrollbar-thumb:hover {
+        background-color: #52525b;
+      }
+
+      html[data-theme="light"]::-webkit-scrollbar-thumb {
+        background-color: #a1a1aa;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--page-fg);
+        background: var(--page-bg);
+        font-family: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .hint {
+        position: fixed;
+        top: 1.25rem;
+        left: 1.25rem;
+        z-index: 10;
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--page-muted);
+        pointer-events: none;
+      }
+
+      .theme-switch {
+        position: fixed;
+        top: 1.25rem;
+        right: 1.25rem;
+        z-index: 20;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.75rem;
+        border: 1px solid var(--page-border);
+        border-radius: 999px;
+        background: var(--page-surface);
+        color: var(--page-fg);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+      }
+
+      .theme-switch:hover {
+        background: var(--page-fg);
+        color: var(--page-bg);
+        border-color: var(--page-fg);
+      }
+
+      .theme-switch:focus-visible {
+        outline: 2px solid var(--page-fg);
+        outline-offset: 3px;
+      }
+
+      .theme-switch__icon {
+        display: inline-block;
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 999px;
+        background: var(--page-fg);
+        border: 1px solid var(--page-fg);
+      }
+
+      [data-theme="light"] .theme-switch__icon {
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="hint">Move · stretch</p>
+    <button
+      type="button"
+      class="theme-switch"
+      id="theme-switch"
+      aria-label="Switch to light mode"
+      aria-pressed="true"
+    >
+      <span class="theme-switch__icon" aria-hidden="true"></span>
+      <span class="theme-switch__label">Dark</span>
+    </button>
+
+    <script src="./elastic-circle-cursor.js"></script>
+    <script>
+      const root = document.documentElement;
+      const switchBtn = document.querySelector("#theme-switch");
+      const label = switchBtn.querySelector(".theme-switch__label");
+
+      function themeColor(theme) {
+        return theme === "light" ? "#0b0b0c" : "#ffffff";
+      }
+
+      function applyTheme(theme) {
+        root.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        label.textContent = isDark ? "Dark" : "Light";
+        switchBtn.setAttribute("aria-pressed", String(isDark));
+        switchBtn.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+        cursor.setOptions({ color: themeColor(theme) });
+      }
+
+      const cursor = createElasticCircleCursor(document.body, {
+        size: 40,
+        color: themeColor(root.getAttribute("data-theme") || "dark"),
+        speed: 0.17,
+        hideNativeCursor: true,
+      });
+
+      switchBtn.addEventListener("click", () => {
+        const next =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+    </script>
+  </body>
+</html>
